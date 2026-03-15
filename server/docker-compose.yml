@@ -1,0 +1,29 @@
+version: "3.9"
+
+services:
+
+  postgres:
+    image: postgres:16
+    container_name: chattr_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: chattr
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  chattr:
+    build: .
+    container_name: chattr_app
+    depends_on:
+      - postgres
+    environment:
+      JWT_SECRET: idontunderstandbackend
+    ports:
+      - "8080:8080"
+
+volumes:
+  postgres_data:
